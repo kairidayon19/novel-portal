@@ -149,3 +149,60 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid 
 .book .book-title{display:block}
 .new-badge-inline{display:inline-block;vertical-align:baseline;margin-left:9px;padding:3px 9px;border-radius:5px;background:#d52e35;color:#fff;font-size:12px;font-weight:900;line-height:1.5;letter-spacing:.05em;white-space:nowrap;box-shadow:0 1px 4px #9c172c38}
 @media(max-width:700px){.search-target-row{align-items:flex-start}.quick-filters{width:100%;gap:8px}.quick-filter{font-size:12px}}
+
+/* Preview: publish status badge */
+.book-status-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 24px;
+}
+
+.book-publish-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.book-publish-badge.status-pending {
+  background: #fff0d9;
+  color: #925400;
+}
+
+.book-publish-badge.status-processing {
+  background: #e6f0ff;
+  color: #2458a6;
+}
+
+.book-publish-badge.status-failed {
+  background: #ffe7e7;
+  color: #a52c2c;
+}
+
+.book-publish-badge.status-published {
+  background: #e4f5e9;
+  color: #246b42;
+}
+
+.book-publish-badge.status-hidden {
+  background: #e9eaed;
+  color: #555d69;
+}
+
+/* Preview: title and publish badge on one row */
+.book-heading-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.book-heading-row .book-title {
+  flex: 1;
+  min-width: 0;
+}
+.book-heading-row .book-publish-badge {
+  flex-shrink: 0;
+}
