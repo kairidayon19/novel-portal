@@ -1,24 +1,63 @@
 # ライトノベル作品ポータル
 
-## 起動
-VS Code の Live Server で index.html を開きます。
+おすすめのライトノベル作品と、作品選出に協力してくださった方々を紹介するWebサイトです。
 
-## Google スプレッドシート連携
-1. Google スプレッドシートの「拡張機能」→「Apps Script」を開きます。
-2. このフォルダの `Code.gs` を Apps Script のコードに貼り付けます（従来の doGet は置き換えます）。
-3. 「デプロイ」→「デプロイを管理」→編集（鉛筆）→「バージョン：新バージョン」→「デプロイ」。アクセスできるユーザーは「全員」、実行ユーザーは「自分」にします。
-4. 発行された `/exec` で終わるウェブアプリ URL をコピーします。
-5. `app.js` の `const GAS_URL = '';` の空文字内に URL を貼ります。
-6. Live Server でページを更新して動作確認します。
+## 一般公開サイト
 
-**重要:** API は一般公開されます。`Code.gs` は「おすすめ一覧」の10列だけを返します。個人情報・非公開情報はこれらの列に入れないでください。URLのリンク先も公開対象です。
+https://kairidayon19.github.io/novel-portal/
 
-Apps Script の ContentService にはブラウザから直接 fetch した際の CORS 制限があるため、ここでは JSONP 方式で読み込みます。JSONP は公開された信頼できる自分の Apps Script URL に限って使用してください。
+## システム構成
 
-`GAS_URL` が空の間は、同梱の `books.json` を表示します。`books.json` は旧データのバックアップとして残しています。
+- フロントエンド：HTML / CSS / JavaScript
+- 公開環境：GitHub Pages
+- APIサーバー：Oracle Cloud VPS
+- バックエンド：Node.js / TypeScript / Express
+- データベース：MariaDB
+- ORM：Prisma
 
-## データの前提
-シート名：`おすすめ一覧`。1行目が見出し、2行目以降がデータ。A〜J列の順序は、発売年、発売月、作品名、著者、イラスト、レーベル、ジャンル、刊行状況、BookWalkerリンク、Amazonリンクです。
+## ファイル構成
 
-## 公開
-GitHub Pages などの静的ホスティングで公開できます。APIの更新はApps Script側の再デプロイが必要です（シートのデータ編集のみなら再デプロイ不要）。
+- index.html：おすすめ作品一覧
+- contributors.html：協力者一覧
+- app.js：作品一覧の表示・検索・絞り込み
+- contributors.js：協力者一覧の表示
+- api-config.js：API接続先設定
+- style.css：共通スタイル
+- images/：画像ファイル
+
+## 公開API
+
+ベースURL：
+https://novel-recommend-api.duckdns.org
+
+- GET /api/public/books
+- GET /api/public/books/genres
+- GET /api/public/contributors
+
+一般公開サイトでは公開用APIのみを使用します。
+
+## 作品情報の更新
+
+作品の追加・編集は申請サイトで行います。
+
+1. 協力者が作品を申請
+2. 管理者が申請内容を確認・承認
+3. 管理者が本番反映を実行
+4. 一般公開サイトに更新内容が反映される
+
+作品情報のみの更新では、GitHubへのコミットや
+GitHub Pagesの再デプロイは不要です。
+
+## ソースコードの更新
+
+HTML・CSS・JavaScriptを変更した場合は、
+動作確認後に公開用リポジトリへ反映します。
+
+mainブランチへのpushにより、
+GitHub Pagesが自動的にデプロイされます。
+
+## 旧システムについて
+
+2026年12月5日にGoogleスプレッドシート・
+Google Apps Scriptを利用した構成から、
+Oracle Cloud上のAPI・データベースを利用した構成へ移行しました。
